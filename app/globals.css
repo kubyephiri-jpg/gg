@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 240 242 245;
+  --foreground: 26 26 46;
+  --card: 255 255 255;
+  --card-foreground: 26 26 46;
+  --popover: 255 255 255;
+  --popover-foreground: 26 26 46;
+  --primary: 26 115 232;
+  --primary-foreground: 255 255 255;
+  --secondary: 240 242 245;
+  --secondary-foreground: 26 26 46;
+  --muted: 240 242 245;
+  --muted-foreground: 107 114 128;
+  --accent: 240 242 245;
+  --accent-foreground: 26 26 46;
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+  --border: 229 231 235;
+  --input: 229 231 235;
+  --ring: 26 115 232;
+  --chart-1: 26 115 232;
+  --chart-2: 34 197 94;
+  --chart-3: 249 115 22;
+  --chart-4: 234 179 8;
+  --chart-5: 239 68 68;
+  --radius: 0.75rem;
+  --status-pending: 249 115 22;
+  --status-accepted: 26 115 232;
+  --status-completed: 34 197 94;
+  --status-new: 239 68 68;
+  --nav-bg: 255 255 255;
+  --nav-foreground: 107 114 128;
+  --nav-active: 26 115 232;
+  --sidebar: 255 255 255;
+  --sidebar-foreground: 26 26 46;
+  --sidebar-primary: 26 115 232;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 240 242 245;
+  --sidebar-accent-foreground: 26 26 46;
+  --sidebar-border: 229 231 235;
+  --sidebar-ring: 26 115 232;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Height helpers that also work on old Android WebViews (no dvh support) */
+.h-app { height: 100vh; height: var(--app-h, 100vh); }
+.min-h-app { min-height: 100vh; min-height: var(--app-h, 100vh); }
+
+/* Never show the Android/Chrome built-in play button or controls on our background videos */
+video::-webkit-media-controls,
+video::-webkit-media-controls-panel,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-overlay-enclosure {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none;
+}
